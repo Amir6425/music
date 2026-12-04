@@ -15,8 +15,8 @@ export DEBIAN_FRONTEND=noninteractive
 SUDO=""; [ "$(id -u)" = "0" ] || SUDO="sudo"
 
 # ── 1. system tools
-PKGS="ffmpeg unzip libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libgbm1 libcups2 libcairo2 libpango-1.0-0 libatk-bridge2.0-0 fonts-noto-color-emoji fonts-noto-core fonts-dejavu-core"
-if ! command -v ffmpeg >/dev/null 2>&1 || ! dpkg -s libnss3 libgbm1 >/dev/null 2>&1; then
+PKGS="ffmpeg unzip unar libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libgbm1 libcups2 libcairo2 libpango-1.0-0 libatk-bridge2.0-0 fonts-noto-color-emoji fonts-noto-core fonts-dejavu-core"
+if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v unar >/dev/null 2>&1 || ! dpkg -s libnss3 libgbm1 >/dev/null 2>&1; then
   log "installing system tools (ffmpeg, Chrome libraries, fonts)… about 1–2 minutes"
   ($SUDO apt-get update -qq && $SUDO apt-get install -y -qq --no-install-recommends $PKGS) >/tmp/cvk-apt.log 2>&1 \
     || log "apt install failed — see /tmp/cvk-apt.log (is the environment's network access None?)"
@@ -58,6 +58,18 @@ if [ ! -x "$CHS" ] || [ "$(cat /opt/cvk/chrome-version 2>/dev/null)" != "$V" ]; 
   fi
 fi
 
-# ── 4. check
+# ── 4. IRANSansX font (licensed, not committed): extract from the RAR in the repo into public/fonts/iransansx/
+FONTDIR=public/fonts/iransansx
+if [ -f "IranSansX Pro.rar" ] && [ ! -s "$FONTDIR/IRANSansXFaNum-Black.ttf" ]; then
+  log "extracting IRANSansX fonts…"
+  mkdir -p "$FONTDIR"; T=$(mktemp -d)
+  for w in Regular DemiBold Bold Black; do
+    unar -q -f -o "$T" "IranSansX Pro.rar" "IranSansX Pro/Farsi numerals/IRANSansXFaNum-$w.ttf" >/dev/null 2>&1
+  done
+  cp "$T/IranSansX Pro/Farsi numerals/"*.ttf "$FONTDIR/" 2>/dev/null; rm -rf "$T"
+  [ -s "$FONTDIR/IRANSansXFaNum-Black.ttf" ] || log "IRANSansX extraction failed — videos fall back to Vazirmatn/Lalezar"
+fi
+
+# ── 5. check
 echo "[setup] node $(node -v) · ffmpeg $(command -v ffmpeg >/dev/null && echo ok || echo MISSING) · remotion $(node -p "require('remotion/package.json').version" 2>/dev/null || echo MISSING)"
 exit 0

@@ -23,7 +23,7 @@ description: ساخت ویدیو (ریلز، یوتیوب، تیزر، اینف�
 ## قواعد کد
 - همه‌ی حرکت‌ها تابع `useCurrentFrame()` باشند (`interpolate`، `spring`). از `setTimeout`، `Math.random()` بی‌seed و انیمیشن CSS استفاده نکن؛ از `random(seed)` خود Remotion استفاده کن.
 - فایل‌ها از `public/` با `staticFile()`؛ عکس با `<Img>`، ویدیو با `<OffthreadVideo>`.
-- فونت فارسی: `FONT_TEXT` (Vazirmatn) و `FONT_NUM` (Lalezar) از `src/fonts.ts`. متن فارسی: `direction: "rtl"`.
+- فونت فارسی: `FONT_TEXT` (IRANSansX، وزن‌های 400/600/700) و `FONT_NUM` (IRANSansX Black) از `src/fonts.ts`؛ اگر نبود، Vazirmatn و Lalezar. متن فارسی: `direction: "rtl"`.
 - متن را دور از لبه‌ها نگه دار (حاشیه‌ی امن ~۸٪). در ریلز، پایین ۲۰٪ زیر کپشن اینستاگرام می‌رود.
 - صحنه‌ها کوتاه (۲ تا ۵ ثانیه)، ورود و خروج نرم، یک ایده در هر قاب.
 - رنگ و پارامترها را به props بده (مثل `demoSchema` در `src/demo/Demo.tsx`) تا عوض کردنشان راحت باشد.

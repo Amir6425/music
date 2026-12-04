@@ -1,21 +1,28 @@
 import { continueRender, delayRender, staticFile } from "remotion";
 
-// Persian fonts (both SIL OFL): Vazirmatn for text/labels, Lalezar for headlines and hero numbers.
-// Your own fonts: drop the .ttf into public/fonts/ and change the family/file below — every style reads these two names.
-export const FONT_TEXT = "Vazirmatn";
-export const FONT_NUM = "Lalezar";
+// Persian fonts. Main: IRANSansX (Farsi numerals), extracted from "IranSansX Pro.rar" into public/fonts/iransansx/
+// by scripts/setup.sh — a licensed font (fontiran.com), so the extracted files are not committed (see .gitignore).
+// Fallback when it is missing: Vazirmatn (text) and Lalezar (headlines), both SIL OFL, in public/fonts/.
+// Every style reads these two names; they are CSS font-family lists.
+export const FONT_TEXT = '"IRANSansX", "Vazirmatn"';
+export const FONT_NUM = '"IRANSansX Black", "Lalezar"';
 
-const fonts: [string, string][] = [
-  [FONT_TEXT, "fonts/Vazirmatn-SemiBold.ttf"],
-  [FONT_NUM, "fonts/Lalezar-Regular.ttf"],
+const fonts: [string, string, string?][] = [
+  ["IRANSansX", "fonts/iransansx/IRANSansXFaNum-Regular.ttf", "400"],
+  ["IRANSansX", "fonts/iransansx/IRANSansXFaNum-DemiBold.ttf", "600"],
+  ["IRANSansX", "fonts/iransansx/IRANSansXFaNum-Bold.ttf", "700"],
+  ["IRANSansX Black", "fonts/iransansx/IRANSansXFaNum-Black.ttf"],
+  ["Vazirmatn", "fonts/Vazirmatn-SemiBold.ttf"],
+  ["Lalezar", "fonts/Lalezar-Regular.ttf"],
 ];
 
 const handle = delayRender("Loading fonts");
-Promise.all(
-  fonts.map(([family, file]) => {
-    const face = new FontFace(family, `url('${staticFile(file)}') format('truetype')`);
+Promise.allSettled(
+  fonts.map(([family, file, weight]) => {
+    const face = new FontFace(family, `url('${staticFile(file)}') format('truetype')`, weight ? { weight } : {});
     return face.load().then((f) => document.fonts.add(f));
   }),
-)
-  .then(() => continueRender(handle))
-  .catch((err) => console.error("Font load failed", err));
+).then((r) => {
+  r.forEach((x, i) => x.status === "rejected" && console.warn("Font not loaded:", fonts[i][1]));
+  continueRender(handle);
+});

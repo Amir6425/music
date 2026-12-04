@@ -26,7 +26,7 @@ const Line: React.FC<{ text: string }> = ({ text }) => {
   const o = interpolate(f, [0, 12], [0, 1], { extrapolateRight: "clamp" });
   const y = interpolate(f, [0, 12], [40, 0], { extrapolateRight: "clamp" });
   return (
-    <div style={{ opacity: o, transform: `translateY(${y}px)`, fontFamily: FONT_TEXT, fontSize: 64, color: "white",
+    <div style={{ opacity: o, transform: `translateY(${y}px)`, fontFamily: FONT_TEXT, fontSize: 64, fontWeight: 600, color: "white",
       direction: "rtl", textAlign: "center", margin: 24 }}>
       {text}
     </div>

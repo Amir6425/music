@@ -16,4 +16,4 @@
 ## تست سریع
 `npx remotion render Demo out/demo.mp4`
 
-فونت‌ها: Vazirmatn و Lalezar، هر دو با مجوز SIL Open Font License.
+فونت اصلی: IRANSansX (اعداد فارسی). `scripts/setup.sh` آن را از `IranSansX Pro.rar` در `public/fonts/iransansx/` باز می‌کند؛ فونت تجاری است و فایل‌های بازشده commit نمی‌شوند. فونت جایگزین: Vazirmatn و Lalezar (SIL Open Font License).
