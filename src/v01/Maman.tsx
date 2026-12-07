@@ -172,12 +172,13 @@ export const Maman: React.FC<Props> = (p) => {
         WebkitMaskImage: `radial-gradient(ellipse 760px 300px at ${ax + 260}px ${ay}px, transparent 45%, black 100%)`,
         opacity: 1 - endP }} />
 
-      <Ending t={t} p={p} />
-
       {/* light: dark vignette, a red glow, grain */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 55% at 40% 50%, transparent 40%, rgba(0,0,0,.85) 100%)" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 30% at 30% 85%, rgba(255,30,30,.10), transparent 70%)", mixBlendMode: "screen" }} />
+      <Ending t={t} p={p} />
       <Grain frame={frame} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 210, textAlign: "center", fontFamily: '"DejaVu Sans Mono", monospace',
+        fontSize: 34, letterSpacing: 3, color: "#ffffff", opacity: 0.28 }}>NotHappy.Texts</div>
       <AbsoluteFill style={{ background: "black", opacity: interpolate(frame, [0, 4], [1, 0], { extrapolateRight: "clamp" }) }} />
     </AbsoluteFill>
   );

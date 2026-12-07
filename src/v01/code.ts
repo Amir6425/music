@@ -3,44 +3,39 @@ import { WORDS } from "./timing";
 // The lyrics written as code. {n} = WORDS[n]; it is typed while that word is sung.
 // Everything else (dots, brackets, ؛) is typed in the gaps between words.
 export const CODE: { indent: number; tpl: string }[] = [
-  { indent: 0, tpl: "// {0} {1} {2}" },
-  { indent: 0, tpl: "{3}({4}.{5}؟ [{6}])؛" },
-  { indent: 0, tpl: "{7}: {8}.{9}؟" },
-  { indent: 0, tpl: "{10}: {11}.{12}.{13}([{14}])؛" },
-  { indent: 0, tpl: "{15}({16}.{17}.{18}.{19}) {" },
-  { indent: 1, tpl: "{20}.{21}({22})؟" },
+  { indent: 0, tpl: "{0}.{1}({2})؛ {3}: {4}.{5}([{6}])؟" },
+  { indent: 0, tpl: "{7}: {8}.{9}؟ {10}: {11}.{12}.{13}([{14}])؛" },
+  { indent: 0, tpl: "{15}: {16}.{17}({18}.{19}) {20}.{21}({22})؟ {" },
   { indent: 1, tpl: "{23} = {24}.{25}({26}.{27}.{28}، [{29}])؛" },
   { indent: 0, tpl: "}" },
-  { indent: 0, tpl: "{30}.{31}.{32}.{33}([{34}])؛" },
-  { indent: 0, tpl: "{35}.{36}.{37}([{38}])؛" },
-  { indent: 0, tpl: "{39}.{40}({41}.{42}) {" },
-  { indent: 1, tpl: "{43}.{44}.{45}.{46}([{47}])؛" },
-  { indent: 0, tpl: "}" },
-  { indent: 0, tpl: "{48}.{49}({50}، [{51}])؛" },
-];
+  { indent: 0, tpl: "{30}.{31}.{32}.{33}([{34}])! {35}.{36}.{37}([{38}])!" },
+  { indent: 0, tpl: "{39}.{40}({41}.{42}) {43}.{44}.{45}.{46}([{47}])! {48}.{49}({50}، [{51}])؛" },
+]
 
 export type Kind = "kw" | "id" | "arg" | "punct" | "comment" | "maman";
 export type Line = { indent: number; text: string; times: number[]; kinds: Kind[]; start: number };
 
-const PUNCT = new Set([..."().{}[]؛،:=؟"]);
+const PUNCT = new Set([..."().{}[]؛،:=؟!"]);
 
 function kindsFor(text: string): Kind[] {
   if (text.trim().startsWith("//")) return [...text].map(() => "comment");
   const chars = [...text];
   const out: Kind[] = [];
-  let depth = 0, inBracket = false, tokenIndex = -1, inToken = false;
+  let depth = 0, inBracket = false, tokenIndex = -1, inToken = false, stmtStart = true, curKw = false;
   for (const c of chars) {
     if (c === "[") inBracket = true;
     if (inBracket) { out.push(c === "[" || c === "]" ? "punct" : "maman"); if (c === "]") inBracket = false; inToken = false; continue; }
     if (PUNCT.has(c) || c === " ") {
+      if (depth === 0 && "؛!؟".includes(c)) stmtStart = true; // a new statement starts: its first word is red again
       if (c === "(") depth++;
       if (c === ")") depth = Math.max(0, depth - 1);
       inToken = false;
       out.push("punct");
       continue;
     }
-    if (!inToken) { tokenIndex++; inToken = true; }
-    out.push(tokenIndex === 0 ? "kw" : depth > 0 ? "arg" : "id");
+    let kw = false;
+    if (!inToken) { tokenIndex++; inToken = true; kw = stmtStart; stmtStart = false; curKw = kw; }
+    out.push(curKw ? "kw" : depth > 0 ? "arg" : "id");
   }
   return out;
 }

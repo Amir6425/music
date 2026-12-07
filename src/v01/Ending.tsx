@@ -1,14 +1,17 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, Easing } from "remotion";
+import { AbsoluteFill, Img, interpolate, Easing, staticFile } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { FONT_TEXT, FONT_TYPE } from "../fonts";
 import { LINES } from "./code";
+import { SONG_END } from "./timing";
 
 // Song times of the ending
 export const END_START = 26.95; // last [مامان] typed → pull back to the stack of drafts
 const BURN_A = 27.55, BURN_B = 28.85; // drafts burn
 const ICON_A = 28.8; // the app icon + «دیده شد»
-const OUT_A = 29.55, OUT_B = 30.0;
+const UP_A = 30.0; // icon moves to the top, the Not Happy logo comes in
+const LOGO_A = 30.35, TEXT_A = 30.8;
+const OUT_A = SONG_END - 0.45, OUT_B = SONG_END;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -20,6 +23,9 @@ export const Ending: React.FC<{ t: number; p: { red: string; bg: string } }> = (
   const icon = interpolate(t, [ICON_A, ICON_A + 0.35], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
   const seen = interpolate(t, [ICON_A + 0.35, ICON_A + 0.6], [0, 1], clamp);
   const out = interpolate(t, [OUT_A, OUT_B], [1, 0], clamp);
+  const up = interpolate(t, [UP_A, UP_A + 0.6], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const logo = interpolate(t, [LOGO_A, LOGO_A + 0.5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const txt = interpolate(t, [TEXT_A, TEXT_A + 0.45], [0, 1], clamp);
 
   return (
     <AbsoluteFill style={{ opacity: out }}>
@@ -35,7 +41,8 @@ export const Ending: React.FC<{ t: number; p: { red: string; bg: string } }> = (
 
       {/* app icon */}
       {icon > 0 ? (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column" }}>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column",
+          transform: `translateY(${-640 * up}px) scale(${1 - 0.32 * up})` }}>
           <div style={{ transform: `scale(${icon})`, position: "relative", width: 300, height: 300 }}>
             <div style={{ width: 300, height: 280, borderRadius: 66, background: "radial-gradient(circle at 40% 30%, #ff3b3b, #c4161b 70%)",
               boxShadow: "0 0 90px rgba(255,40,40,.55)", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -50,6 +57,18 @@ export const Ending: React.FC<{ t: number; p: { red: string; bg: string } }> = (
           </div>
           <div style={{ marginTop: 110, fontFamily: FONT_TYPE, fontSize: 70, color: "#cfc7c6", opacity: seen, letterSpacing: 2, direction: "rtl" }}>
             [مامان]
+          </div>
+        </AbsoluteFill>
+      ) : null}
+
+      {/* Not Happy logo + where to get the song */}
+      {logo > 0 ? (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column" }}>
+          <Img src={staticFile("brand/nothappy-logo.png")} style={{ width: 760, opacity: logo, transform: `scale(${0.92 + 0.08 * logo})`,
+            filter: `blur(${(1 - logo) * 12}px) drop-shadow(0 0 30px rgba(255,255,255,.15))` }} />
+          <div style={{ marginTop: 70, opacity: txt, transform: `translateY(${(1 - txt) * 20}px)`, direction: "rtl", textAlign: "center", fontFamily: FONT_TEXT }}>
+            <div style={{ fontSize: 50, fontWeight: 700, color: "#efe9e8" }}>دانلود آهنگ از چنل تلگرام نات‌هپی</div>
+            <div style={{ fontSize: 38, color: "#a19998", marginTop: 18 }}>لینک در بایو پیج</div>
           </div>
         </AbsoluteFill>
       ) : null}

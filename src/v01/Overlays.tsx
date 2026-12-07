@@ -29,7 +29,7 @@ export const Ticket: React.FC<{ t: number; x: number; y: number }> = ({ t, x, y 
           <span>کارت پرواز</span><span>یک‌طرفه</span>
         </div>
         <div style={{ display: "flex", padding: "26px 30px 10px", alignItems: "flex-end", gap: 40 }}>
-          <div><div style={{ fontSize: 22, color: "#9b8a8a" }}>از</div><div style={{ fontSize: 50, fontWeight: 700 }}>اینجا</div></div>
+          <div><div style={{ fontSize: 22, color: "#9b8a8a" }}>از</div><div style={{ fontSize: 50, fontWeight: 700, fontFamily: FONT_TYPE }}>بهشت</div></div>
           <div style={{ fontSize: 44, color: "#e3262b", paddingBottom: 6 }}>←</div>
           <div><div style={{ fontSize: 22, color: "#9b8a8a" }}>به</div><div style={{ fontSize: 50, fontWeight: 700, fontFamily: FONT_TYPE }}>خونه</div></div>
           <div style={{ marginRight: "auto", display: "flex", gap: 3, height: 110 }}>
@@ -38,7 +38,7 @@ export const Ticket: React.FC<{ t: number; x: number; y: number }> = ({ t, x, y 
         </div>
         <div style={{ display: "flex", gap: 50, padding: "6px 30px 22px", fontSize: 24 }}>
           <div><div style={{ color: "#9b8a8a", fontSize: 18 }}>صندلی</div>۱A</div>
-          <div><div style={{ color: "#9b8a8a", fontSize: 18 }}>گیت</div>بهشت</div>
+          <div><div style={{ color: "#9b8a8a", fontSize: 18 }}>گیت</div>۷</div>
           <div><div style={{ color: "#9b8a8a", fontSize: 18 }}>ساعت</div>۰۳:۴۰</div>
         </div>
       </div>

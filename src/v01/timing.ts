@@ -1,6 +1,6 @@
 // Song timing (seconds in maman.mp3). The video starts at SONG_START (the half word before «قبل» is cut).
 export const SONG_START = 1.75;
-export const SONG_END = 30.0;
+export const SONG_END = 34.0; // video end (the song itself ends at 30.0; the outro holds after it)
 
 // Word timing from Whisper large-v3 (line starts snapped to vocal onsets).
 // [word, start, end] — one entry per sung word, in order. Indices are used by code.ts as {n}.
@@ -26,7 +26,7 @@ export const WORDS: [string, number, number][] = [
   ["که", 9.1, 9.34],
   ["رفتن", 9.34, 9.7],
   ["جایی", 9.7, 10.1],
-  ["نیست", 10.1, 10.32],
+  ["نیس", 10.1, 10.32],
   ["بری", 10.32, 10.9],
   ["بهشت", 11.45, 11.72],
   ["خونمونه", 11.72, 12.44],
