@@ -6,6 +6,8 @@ import { continueRender, delayRender, staticFile } from "remotion";
 // Every style reads these two names; they are CSS font-family lists.
 export const FONT_TEXT = '"IRANSansX", "Vazirmatn"';
 export const FONT_NUM = '"IRANSansX Black", "Lalezar"';
+// Typewriter-style Persian font (A Ketab, Naser Ebrahimi) — for the "code typing" reel style. Persian glyphs only.
+export const FONT_TYPE = '"A Ketab", "IRANSansX", "Vazirmatn"';
 
 const fonts: [string, string, string?][] = [
   ["IRANSansX", "fonts/iransansx/IRANSansXFaNum-Regular.ttf", "400"],
@@ -14,6 +16,7 @@ const fonts: [string, string, string?][] = [
   ["IRANSansX Black", "fonts/iransansx/IRANSansXFaNum-Black.ttf"],
   ["Vazirmatn", "fonts/Vazirmatn-SemiBold.ttf"],
   ["Lalezar", "fonts/Lalezar-Regular.ttf"],
+  ["A Ketab", "fonts/AKetab.ttf"],
 ];
 
 const handle = delayRender("Loading fonts");
