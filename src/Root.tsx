@@ -2,6 +2,8 @@ import "./index.css";
 import "./fonts";
 import { Composition } from "remotion";
 import { Demo, demoSchema } from "./demo/Demo";
+import { Maman, mamanSchema } from "./v01/Maman";
+import { SONG_START, SONG_END } from "./v01/timing";
 
 // Every video = one <Composition>. Add yours below (import it, give it an id, size, fps and length).
 export const RemotionRoot: React.FC = () => (
@@ -13,5 +15,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Demo-Wide" component={Demo} width={1920} height={1080} fps={30} durationInFrames={240}
       defaultProps={demoSchema} />
     {/* your videos */}
+    {/* v01: «مامان» — lyrics typed as code, vertical reel */}
+    <Composition id="Maman" component={Maman} width={1080} height={1920} fps={30}
+      durationInFrames={Math.round((SONG_END - SONG_START) * 30)} defaultProps={mamanSchema} />
   </>
 );
